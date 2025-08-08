@@ -1,0 +1,36 @@
+﻿@model CategoriaPelicula
+@{
+    ViewData["Title"] = "Películas por Categoría";
+}
+
+<div class="text-center">
+<div class="container mt-4">
+    <h2>Selecciona una Categoría</h2>
+    <form method="get" asp-action="Index">
+        <div class="form-group">
+            <select name="categoria" class="form-control" onchange="this.form.submit()">
+                <option value="">Seleccionar una categoría</option>
+                @foreach (var cat in Model.Categorias)
+                {
+                    <option value="@cat" selected="@(cat == Model.CategoriaSelecc)"> @cat </option>
+                }
+            </select>
+        </div>
+    </form>
+
+    @if (Model.Peliculas.Any())
+    {
+        <h4 class="mt-4">Películas en @Model.CategoriaSelecc</h4>
+        <ul class="list-group">
+            @foreach (var peli in Model.Peliculas)
+            {
+                <li class="list-group-item"><strong>@peli.Titulo</strong> - Dirigida por @peli.Director</li>
+            }
+        </ul>
+    }
+</div>
+
+<div class="container mt-5">
+    <a href="/Home/Agregar" class="btn btn-primary">¿Deseas sugerir una película?</a>
+</div>
+</div>
